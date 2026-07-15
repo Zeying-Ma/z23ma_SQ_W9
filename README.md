@@ -20,9 +20,21 @@ This example introduces a Higher or Lower card guessing game across 3 JSON-drive
 
 ## Setup and Interaction Instructions
 
+This project is a modified version of the Week 9 Example 3 Higher or Lower card guessing game.
+
 To run the sketch locally, open `index.html` in Google Chrome using Live Server.
 
 Click **Higher ▲** or **Lower ▼** to guess. Reach the target score shown in the HUD to advance to the next level. Equal cards count as wrong — you must commit to a direction.
+
+### Debug Controls
+
+- Press "D" to open or close the debug panel.
+- Press "1" to jump directly to Level 1.
+- Press "2" to jump directly to Level 2.
+- Press "3" to jump directly to Level 3.
+- Press "S" to jump to the start screen.
+- Press "W" to jump to the win screen.
+- Press "O" to jump to the game over screen.
 
 **Opening the Chrome Console**
 
@@ -35,4 +47,4 @@ No external assets used. All visuals are generated with p5.js.
 
 ## References
 
-N/A
+University of Waterloo. (2026). *Week 9 Example 3: Higher or Lower* [Course code example]. University of Waterloo.

@@ -35,6 +35,8 @@ let gameState = STATE_START;
 let currentLevel = 1;
 const MAX_LEVELS = 3;
 
+let debugMode = false;
+
 // ------------------------------------------------------------
 // CARD LAYOUT
 // ------------------------------------------------------------
@@ -113,6 +115,10 @@ function draw() {
     drawWinScreen();
   } else if (gameState === STATE_OVER) {
     drawGameOver();
+  }
+
+    if (debugMode) {
+    drawDebugPanel();
   }
 }
 
@@ -516,8 +522,79 @@ function mousePressed() {
 // Use key === "1", "2", "3" to jump between levels.
 // Use key === "s" or "w" to jump to start or win screens.
 // ------------------------------------------------------------
+
+function drawDebugPanel() {
+  push();
+
+  // Semi-transparent background panel
+  fill(0, 0, 0, 220);
+  noStroke();
+  rect(0, height - 115, width, 115);
+
+  // Panel title
+  fill(255, 220, 50);
+  textAlign(LEFT);
+  textSize(16);
+  textStyle(BOLD);
+  text("DEBUG PANEL", 15, height - 88);
+
+  // Shortcut instructions
+  fill(255);
+  textSize(13);
+  textStyle(NORMAL);
+
+  text("D: Close debug panel", 15, height - 62);
+  text("1: Level 1    2: Level 2    3: Level 3", 15, height - 40);
+  text("S: Start screen    W: Win screen    O: Game over", 15, height - 18);
+
+  pop();
+}
+
 function keyPressed() {
-  // YOUR DEBUG CODE GOES HERE
+    // Toggle debug panel
+  if (key === "d" || key === "D") {
+    debugMode = !debugMode;
+    return;
+  }
+
+  // Jump to start screen
+  if (key === "s" || key === "S") {
+    gameState = STATE_START;
+    return;
+  }
+
+  // Jump to win screen
+  if (key === "w" || key === "W") {
+    gameState = STATE_WIN;
+    return;
+  }
+
+  // Jump to game over screen
+  if (key === "o" || key === "O") {
+    gameState = STATE_OVER;
+    return;
+  }
+
+  // Jump directly to Level 1
+  if (key === "1") {
+    loadLevel(1);
+    gameState = STATE_PLAY;
+    return;
+  }
+
+  // Jump directly to Level 2
+  if (key === "2") {
+    loadLevel(2);
+    gameState = STATE_PLAY;
+    return;
+  }
+
+  // Jump directly to Level 3
+  if (key === "3") {
+    loadLevel(3);
+    gameState = STATE_PLAY;
+    return;
+  }
 }
 
 // ------------------------------------------------------------
